@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PilahIn - Edukasi Sampah Plastik</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header / Navbar -->
+    <header class="app-header">
+      <h1>PilahIn</h1>
+      <nav>
+        <button id="nav-home" class="nav-btn">Home</button>
+        <button id="nav-scan" class="nav-btn">Scan Plastik</button>
+        <button id="nav-edukasi" class="nav-btn">Edukasi</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- HOMEPAGE -->
+      <section id="home" class="page">
+        <h2 class="title">Selamat datang di PilahIn</h2>
+        <p class="lead">
+          PilahIn membantu kamu belajar mengenali jenis plastik, cara
+          pengelolaan, dan dampak lingkungan. Gunakan kamera untuk memindai
+          sampah plastik dan dapatkan informasi dari database Google Sheets.
+        </p>
+        <div class="home-actions">
+          <button id="start-scan" class="primary">Scan Plastik</button>
+          <button id="open-edukasi" class="secondary">Edukasi</button>
+        </div>
+        <div class="intro-card">
+          <h3>Mengapa memilah plastik penting?</h3>
+          <p>
+            Memilah plastik membantu meningkatkan efisiensi daur ulang,
+            mengurangi polusi, dan melindungi ekosistem. Ayo mulai memilah dari
+            rumah!
+          </p>
+        </div>
+      </section>
+
+      <!-- SCAN PAGE -->
+      <section id="scan" class="page hidden">
+        <h2>Scan Plastik</h2>
+        <div class="camera-wrap">
+          <video id="webcam" autoplay playsinline></video>
+          <canvas id="capture-canvas" class="hidden"></canvas>
+        </div>
+        <div class="scan-actions">
+          <button id="scan-btn" class="primary">Scan</button>
+          <button id="stop-camera" class="secondary">Stop Kamera</button>
+        </div>
+        <div id="scan-status" class="status">Siap memindai...</div>
+      </section>
+
+      <!-- RESULT PAGE -->
+      <section id="result" class="page hidden">
+        <h2>Hasil Scan</h2>
+        <div id="prediction-card" class="card">
+          <!-- Konten hasil akan diisi lewat JavaScript -->
+        </div>
+        <div class="result-actions">
+          <button id="scan-again" class="primary">Scan Lagi</button>
+          <button id="back-home" class="secondary">Kembali</button>
+        </div>
+        <div id="fact-box" class="fact">Fakta unik: -</div>
+      </section>
+
+      <!-- EDUKASI PAGE -->
+      <section id="edukasi" class="page hidden">
+        <h2>Edukasi & Referensi</h2>
+        <p>
+          Di halaman ini terdapat informasi singkat dan link untuk belajar lebih
+          lanjut tentang pengelolaan sampah plastik.
+        </p>
+        <ul class="edu-list">
+          <li>Jenis plastik umum: PET, HDPE, PVC, LDPE, PP, PS, dan lainnya</li>
+          <li>Cara pengelolaan: kurangi, gunakan ulang, pilah, daur ulang</li>
+          <li>
+            Tips: Bersihkan sisa makanan sebelum memasukkan ke tempat daur ulang
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>&copy; PilahIn - Edukasi Sampah Plastik</p>
+    </footer>
+
+    <!-- Load TF.js dulu, baru Teachable Machine, baru script utama -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
